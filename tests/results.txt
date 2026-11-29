@@ -1,0 +1,29 @@
+Test                                                     | Expected | Actual | Result
+--------------------------------------------------------------------------------------
+1. Create report with empty location                     | 422      | 422    | PASS
+2. Create report with a future date                      | 422      | 422    | PASS
+3. Create a valid report                                 | 201      | 201    | PASS
+4. Update own New report                                 | 200      | 200    | PASS
+5. List reports with no session                          | 401      | 401    | PASS
+6. Bilal edits Ayesha's report                           | 404      | 404    | PASS
+7. Bilal deletes Ayesha's report                         | 404      | 404    | PASS
+8. Bilal looks up Ayesha's tracking ID                   | 404      | 404    | PASS
+9. Create report without CSRF token                      | 403      | 403    | PASS
+10. Student calls staff triage endpoint                  | 403      | 403    | PASS
+11. Student reads the audit trail                        | 403      | 403    | PASS
+12. Staff tries to create a report                       | 403      | 403    | PASS
+13. Staff moves the report to In review                  | 200      | 200    | PASS
+14. Staff status change with invalid status              | 422      | 422    | PASS
+15. Staff adds a note                                    | 201      | 201    | PASS
+16. Student edits a report already In review             | 409      | 409    | PASS
+17. Student withdraws a report already In review         | 409      | 409    | PASS
+18. Student list never contains staff notes              | 200      | 200    | PASS
+19. Staff skips review (New to Resolved)                 | 409      | 409    | PASS
+20. Student withdraws own New report                     | 200      | 200    | PASS
+21. Staff search for ' OR 1=1 -- (SQL injection attempt) | 200      | 200    | PASS
+22. Staff filter with invalid status                     | 422      | 422    | PASS
+23. Staff sort value outside the whitelist               | 422      | 422    | PASS
+24. Public summary needs no login                        | 200      | 200    | PASS
+25. Staff reads the audit trail                          | 200      | 200    | PASS
+
+25 tests, 0 failed
