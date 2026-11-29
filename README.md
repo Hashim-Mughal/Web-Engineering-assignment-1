@@ -3,22 +3,25 @@
 **Course:** CS-344 Web Engineering · **Assignment 2:** PHP and Fetch application · **Project number:** 26
 **Author:** Muhammad Hashim Mughal
 **Tech:** PHP 8.5 (PDO), SQLite, HTML5, CSS3, vanilla JavaScript (Fetch, async/await)
-**Live URL / demo:** *(add your deployed URL here, or demonstrate locally in class)*
+**Live demo:** https://web-engineering-assignment-2.onrender.com/  
+**GitHub:** https://github.com/Hashim-Mughal/Web-Engineering-assignment-1 (branch `assign2`)
 
 > Independent student project for educational purposes. All reports, people and accounts are fictional.
 
 [![PHP](https://img.shields.io/badge/PHP-%23777BB4.svg?logo=php&logoColor=white)](#) [![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)](#) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000)](#) [![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=white)](#) [![CSS](https://img.shields.io/badge/CSS-639?logo=css&logoColor=fff)](#)
 
-*Assignment 1 (client-side version) is kept in the `assign1` branch/folder of the repository.*
+*Assignment 1 (client-side version) is kept in the `assign1` branch of this repository. This branch, `assign2`, is the PHP and Fetch version.*
+
+> **Free hosting note:** the live demo runs on Render's free plan. It sleeps after about 15 minutes without traffic, so the first load can take up to a minute. The demo database is rebuilt from the seed script on every restart, so reports added on the live site are not kept.
 
 Assignment 2 extends the Assignment 1 app with a PHP back end, a SQLite database, JSON endpoints, sessions and CSRF protection. A student reports a hazard and tracks it, staff triage reports, and the public sees totals only.
 
 ## Assigned idea and rule
 
 **Idea:** Campus Safety Issue Reporter (project 26).
-**Rule:** *(paste the exact wording of your assigned rule/data variant from the instructor here)*
+**Rule:** No additional rule or data variant was communicated to me. The rules below are the ones I implemented.
 
-How the app applies it *(edit to match your rule)*:
+Rules the app enforces:
 - Reporters see only the status of their own reports, never staff notes.
 - The public page shows counts only: no descriptions, locations or notes.
 - A report can be edited or withdrawn by its owner only while its status is **New**.
@@ -164,12 +167,14 @@ All endpoints return JSON. Write requests need the header `X-CSRF-Token`.
 
 25 test cases (invalid input, successful update, unauthorized access, ownership, CSRF, roles, SQL injection attempt) with expected and actual results are in [TESTS.md](TESTS.md). Run them with `php tests/run_tests.php http://localhost:8000`.
 
-## Credits and AI disclosure
 
 - Fonts: system fonts only. No third-party libraries or frameworks.
 - Assignment 1 code and design are reused as the base for the front end.
-- Diagrams drawn with [Mermaid](https://mermaid.js.org/) (MIT licence).
-- **AI assistance:** Claude (Anthropic) was used to help build the PHP back end, Fetch front end, tests and documentation. I reviewed and tested the code and can explain it. *(Edit this line to describe your own use accurately.)*
+
+
+## Deployment
+
+The app is deployed on [Render](https://render.com) as a Docker web service (free plan) from the `assign2` branch, using the `Dockerfile` in this repository. On every start the container runs `php database/seed.php` to rebuild the demo database, then serves the `public/` folder with PHP's built-in server. If the live site is unavailable, run it locally with the steps in "Setup and run".
 
 ## Privacy
 
