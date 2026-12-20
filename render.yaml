@@ -1,0 +1,13 @@
+# Render Blueprint: builds the Dockerfile and runs the whole app as one free web service.
+services:
+  - type: web
+    name: campus-safety-reporter
+    runtime: docker
+    plan: free
+    branch: assign3
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true     # Render makes a random secret
+      - key: MONGODB_URI
+        sync: false             # typed in on the Render website, never stored in GitHub

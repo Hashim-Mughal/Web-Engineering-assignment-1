@@ -187,7 +187,13 @@ MongoDB must be running. The tests use their own database, so the demo data is s
 
 ## Deployment
 
-The `Dockerfile` builds one image that serves the API and the React app together, so any host that runs Docker works, for example Render. The host needs two environment variables: `MONGODB_URI` (for example a MongoDB Atlas database) and `JWT_SECRET`. To fill a hosted database once, set its address as `MONGODB_URI` in `server/.env` and run `npm run seed`. This deletes whatever is already in that database.
+The `Dockerfile` builds one image that serves the API and the React app together. `render.yaml` describes the service for [Render](https://render.com):
+
+1. Create a free MongoDB Atlas database and copy its connection string. Add the database name `campus_safety` before the `?`.
+2. On Render choose **New > Blueprint**, pick this repository and the `assign3` branch, and paste the connection string as `MONGODB_URI`. Render creates `JWT_SECRET` itself.
+3. Fill the database once: set the same address as `MONGODB_URI` in `server/.env` on your computer and run `npm run seed`. This deletes whatever is already in that database.
+
+Every push to `assign3` deploys again. On the free plan the site sleeps when nobody uses it, so the first visit can take about a minute.
 
 ## Libraries
 
