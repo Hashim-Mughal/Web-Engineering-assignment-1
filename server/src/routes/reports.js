@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { CATEGORIES, SEVERITIES, STATUSES } from '../constants.js';
+import { CATEGORIES, SEVERITIES, STATUSES, TRANSITIONS } from '../constants.js';
 import { HttpError } from '../errors.js';
 import { requireAuth, requireCsrf, requireRole } from '../middleware/auth.js';
 import { writeAudit } from '../models/AuditLog.js';
@@ -8,6 +8,7 @@ import { Report } from '../models/Report.js';
 import { text, validateReport, validateTrackingId } from '../validation.js';
 
 const studentOnly = requireRole('student', 'Only students can create, change or withdraw reports.');
+const staffOnly = requireRole('staff');
 
 // What the browser receives. Staff notes and the reporter's name are added for staff only.
 function formatReport(report, user) {
@@ -112,4 +113,31 @@ reportRoutes.delete('/:trackingId', requireCsrf, studentOnly, async (req, res) =
   if (!deleted) throw new HttpError(409, 'Staff have already started reviewing this report, so it can no longer be withdrawn.');
   await writeAudit(req.user, `Report ${deleted.trackingId} withdrawn by reporter`);
   res.status(204).end();
+});
+
+// ---------- Staff writes ----------
+reportRoutes.patch('/:trackingId/status', requireCsrf, staffOnly, async (req, res) => {
+  const status = req.body?.status;
+  if (!STATUSES.includes(status)) throw new HttpError(422, 'Status must be New, In review or Resolved.');
+
+  const report = await findReport(req);
+  const from = report.status;
+  if (status !== from) {
+    if (!TRANSITIONS[from].includes(status)) throw new HttpError(409, `A report cannot move from ${from} to ${status}.`);
+    // Only succeeds if the status is still what we just read, so two staff members cannot overwrite each other
+    const result = await Report.updateOne({ _id: report._id, status: from }, { $set: { status } });
+    if (result.matchedCount === 0) throw new HttpError(409, 'This report was just changed by someone else. Check it and try again.');
+    await writeAudit(req.user, `${report.trackingId} status changed from ${from} to ${status}`);
+  }
+  res.json({ trackingId: report.trackingId, status });
+});
+
+reportRoutes.post('/:trackingId/notes', requireCsrf, staffOnly, async (req, res) => {
+  const note = text(req.body?.note);
+  if (note.length < 3 || note.length > 200) throw new HttpError(422, 'A note must be 3 to 200 characters.');
+
+  const report = await findReport(req);
+  await Report.updateOne({ _id: report._id }, { $push: { notes: { body: note, author: req.user.id } } });
+  await writeAudit(req.user, `Note added to ${report.trackingId}`);
+  res.status(201).json({ report: formatReport(await findReport(req), req.user) });
 });
