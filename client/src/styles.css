@@ -312,3 +312,16 @@ main:focus { outline: none; }
   .account { flex: none; max-width: 60%; }
   .account-links { justify-content: flex-end; gap: .5rem .9rem; }
 }
+
+/* Admin page, waiting reports, login steps */
+[data-view="admin"] .panel:first-child { border-top-color: var(--accent); }
+[data-view="admin"] .panel:last-child { border-top-color: var(--sun); }
+.check { display: flex; align-items: center; gap: .5rem; grid-column: 1 / -1; margin-bottom: var(--gap); font-weight: 400; }
+.waiting { display: inline-block; margin: 0 0 .5rem; padding: .1rem .6rem; border-radius: var(--radius); background: #fff4d6; color: #5a4200; font-size: .85rem; font-weight: 600; }
+.steps { margin: 0; padding-left: 1.2rem; display: grid; gap: .5rem; }
+
+@media (min-width: 960px) {
+  [data-view="admin"] { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+  [data-view="admin"] .panel { margin-bottom: 0; }
+  [data-view="admin"] .panel:last-child { grid-column: 1 / -1; }
+}

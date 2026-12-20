@@ -15,7 +15,7 @@ function saveSort(sort) {
   try { localStorage.setItem(SORT_KEY, sort); } catch { /* storage blocked: ignore */ }
 }
 
-const NO_FILTERS = { q: '', category: '', status: '', severity: '', sort: 'severity' };
+const NO_FILTERS = { q: '', category: '', status: '', severity: '', waiting: '', sort: 'severity' };
 
 // { q: 'lab', status: 'New' } -> "/reports?q=lab&status=New", leaving out empty values
 function reportsPath(filters) {
@@ -41,13 +41,14 @@ export default function StaffPage() {
 
   const reloadAll = () => Promise.all([reports.reload(), audit.reload()]);
   const { data, loading, error } = reports;
+  const locations = [...new Set(data?.reports.map((r) => r.location))];   // suggestions for the search box
 
   return (
     <div data-view="staff">
       <title>Triage dashboard | Campus Safety Issue Reporter</title>
       <section className="panel" aria-labelledby="triage-h">
         <h2 id="triage-h">Triage dashboard</h2>
-        <FilterBar filters={filters} onChange={changeFilters} onClear={() => changeFilters(NO_FILTERS)} />
+        <FilterBar filters={filters} locations={locations} onChange={changeFilters} onClear={() => changeFilters(NO_FILTERS)} />
         {loading && !data && <StatusMessage kind="loading">Loading reports...</StatusMessage>}
         {error && <StatusMessage kind="error" onRetry={reports.reload}>{error}</StatusMessage>}
         {data && (
@@ -61,6 +62,7 @@ export default function StaffPage() {
         <div className="cards" aria-busy={loading}>
           {data?.reports.map((report) => (
             <ReportCard key={report.trackingId} report={report}>
+              {report.waitingDays && <p className="waiting">Still New after {report.waitingDays} days</p>}
               <StaffControls report={report} onChanged={reloadAll} />
             </ReportCard>
           ))}

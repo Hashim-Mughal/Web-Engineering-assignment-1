@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import StatusMessage from './components/StatusMessage.jsx';
 import { useAuth } from './context/AuthContext.jsx';
+import AdminPage from './pages/AdminPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import NotificationsPage from './pages/NotificationsPage.jsx';
 import PublicPage from './pages/PublicPage.jsx';
@@ -16,9 +17,11 @@ function Private({ children }) {
   return user ? children : <Navigate to="/login" replace />;
 }
 
+const DASHBOARDS = { student: StudentPage, staff: StaffPage, admin: AdminPage };
+
 function Dashboard() {
-  const { user } = useAuth();
-  return user.role === 'staff' ? <StaffPage /> : <StudentPage />;
+  const Page = DASHBOARDS[useAuth().user.role];
+  return <Page />;
 }
 
 export default function App() {

@@ -21,6 +21,7 @@ export function useLoad(path) {
 
   useEffect(() => {
     reload();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a counter, not an element, so the newest value is wanted
     return () => { latest.current++; };
   }, [reload]);
 

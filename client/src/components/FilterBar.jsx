@@ -14,15 +14,16 @@ function Choice({ label, name, value, options, onChange }) {
   );
 }
 
-export default function FilterBar({ filters, onChange, onClear }) {
+export default function FilterBar({ filters, locations, onChange, onClear }) {
   return (
     <form className="filters" aria-label="Filter reports" onSubmit={(e) => e.preventDefault()}>
       <Field label="Search">
         {(props) => (
-          <input {...props} type="search" value={filters.q} placeholder="ID, location or text"
+          <input {...props} type="search" list="locations" value={filters.q} placeholder="ID, location or text"
             onChange={(e) => onChange({ q: e.target.value })} />
         )}
       </Field>
+      <datalist id="locations">{locations.map((name) => <option key={name} value={name} />)}</datalist>
       <Choice label="Category" name="category" value={filters.category} options={CATEGORIES} onChange={onChange} />
       <Choice label="Status" name="status" value={filters.status} options={STATUSES} onChange={onChange} />
       <Choice label="Severity" name="severity" value={filters.severity} options={[...SEVERITIES].reverse()} onChange={onChange} />
@@ -35,6 +36,11 @@ export default function FilterBar({ filters, onChange, onClear }) {
         )}
       </Field>
       <button type="button" className="btn secondary" onClick={onClear}>Clear filters</button>
+      <label className="check">
+        <input type="checkbox" checked={filters.waiting === '1'}
+          onChange={(e) => onChange({ waiting: e.target.checked ? '1' : '' })} />
+        Only reports still New after 3 days
+      </label>
     </form>
   );
 }
