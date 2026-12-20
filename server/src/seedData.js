@@ -4,6 +4,7 @@ export const users = [
   { username: 'bilal', password: 'bilal123', role: 'student' },
   { username: 'sara', password: 'sara123', role: 'student' },
   { username: 'staff', password: 'staff123', role: 'staff' },
+  { username: 'admin', password: 'admin123', role: 'admin' },
 ];
 
 export const reports = [

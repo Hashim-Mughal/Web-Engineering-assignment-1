@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { CATEGORIES, SEVERITIES, STATUSES, TRANSITIONS } from '../constants.js';
+import { CATEGORIES, SEVERITIES, STATUSES, TRANSITIONS, WAITING_DAYS } from '../constants.js';
 import { HttpError } from '../errors.js';
 import { requireAuth, requireCsrf, requireRole } from '../middleware/auth.js';
 import { writeAudit } from '../models/AuditLog.js';
@@ -10,6 +10,13 @@ import { text, validateReport, validateTrackingId } from '../validation.js';
 
 const studentOnly = requireRole('student', 'Only students can create, change or withdraw reports.');
 const staffOnly = requireRole('staff');
+const DAY = 24 * 60 * 60 * 1000;
+
+// Days since a report was submitted, if it is still New after WAITING_DAYS. Otherwise null.
+function waitingDays(report) {
+  const days = Math.floor((Date.now() - report.createdAt) / DAY);
+  return report.status === 'New' && days >= WAITING_DAYS ? days : null;
+}
 
 // What the browser receives. Staff notes and the reporter's name are added for staff only.
 function formatReport(report, user) {
@@ -25,6 +32,7 @@ function formatReport(report, user) {
     editable: report.status === 'New',
   };
   if (user.role === 'staff') {
+    out.waitingDays = waitingDays(report);
     out.reporter = report.owner?.username ?? 'unknown';
     out.notes = report.notes.map((n) => ({ text: n.body, by: n.author?.username ?? 'unknown', at: n.createdAt }));
   }
@@ -60,11 +68,14 @@ function staffFilter(query) {
     if (!allowed.includes(value)) throw new HttpError(422, `Invalid ${field} filter.`);
     filter[field] = value;
   }
+  if (query.waiting) {   // $and keeps the chosen status filter as well
+    filter.$and = [{ status: 'New' }, { createdAt: { $lte: new Date(Date.now() - WAITING_DAYS * DAY) } }];
+  }
   return filter;
 }
 
 export const reportRoutes = Router();
-reportRoutes.use(requireAuth);
+reportRoutes.use(requireAuth, requireRole(['student', 'staff'], 'Admins manage accounts and cannot open reports.'));
 
 // ---------- Read ----------
 reportRoutes.get('/', async (req, res) => {

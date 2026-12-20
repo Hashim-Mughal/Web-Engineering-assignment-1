@@ -10,6 +10,7 @@ import { authRoutes } from './routes/auth.js';
 import { notificationRoutes } from './routes/notifications.js';
 import { reportRoutes } from './routes/reports.js';
 import { summaryRoutes } from './routes/summary.js';
+import { userRoutes } from './routes/users.js';
 
 // Builds the Express app without starting it, so the tests can run it on their own port.
 export function createApp() {
@@ -29,6 +30,7 @@ export function createApp() {
   app.use('/api/audit', auditRoutes);
   app.use('/api/summary', summaryRoutes);
   app.use('/api/notifications', notificationRoutes);
+  app.use('/api/users', userRoutes);
   app.use('/api', () => { throw new HttpError(404, 'No such API endpoint.'); });
 
   // After `npm run build` in client/, this server also delivers the React app.

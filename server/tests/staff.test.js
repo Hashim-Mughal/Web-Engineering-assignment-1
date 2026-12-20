@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { Client, loggedIn, startTestServer, stopTestServer } from './helpers.js';
+import { Client, loggedIn, startTestServer, stopTestServer, validReport } from './helpers.js';
 
 let ayesha, staff;
 before(async () => {
@@ -74,4 +74,21 @@ test('the public summary works without login and contains counts only', async ()
 test('health check is up and an unknown endpoint returns JSON 404', async () => {
   assert.deepEqual((await new Client().send('GET', '/health')).data, { ok: true, database: 'up' });
   assert.equal((await new Client().send('GET', '/nothing')).status, 404);
+});
+
+test('staff see which New reports have waited too long, and can filter them', async () => {
+  const fresh = (await ayesha.send('POST', '/reports', validReport)).data.report.trackingId;
+  const all = (await staff.send('GET', '/reports')).data.reports;
+  for (const r of all) {
+    const expected = r.status === 'New' && r.trackingId !== fresh;   // the sample reports are from October 2026
+    assert.equal(r.waitingDays >= 3, expected, r.trackingId);
+  }
+  const waiting = (await staff.send('GET', '/reports?waiting=1')).data.reports.map((r) => r.trackingId);
+  assert.deepEqual(waiting.sort(), all.filter((r) => r.waitingDays).map((r) => r.trackingId).sort());
+  assert.ok(waiting.length > 0);
+  assert.equal((await staff.send('GET', '/reports?waiting=1&status=Resolved')).data.reports.length, 0);
+});
+
+test('students are not told how long a report has waited', async () => {
+  assert.ok(!('waitingDays' in (await ayesha.send('GET', '/reports/CSR-1004')).data.report));
 });

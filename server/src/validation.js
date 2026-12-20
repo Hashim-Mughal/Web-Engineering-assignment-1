@@ -43,3 +43,19 @@ export function validateTrackingId(value) {
   if (!/^CSR-\d{1,8}$/.test(id)) throw new HttpError(422, 'Tracking IDs look like CSR-1001.');
   return id;
 }
+
+// Checks a new account. Admin accounts are only made by the seed script, never through the API.
+export function validateAccount(body) {
+  const username = text(body?.username).toLowerCase();
+  const password = typeof body?.password === 'string' ? body.password : '';
+  const role = text(body?.role);
+
+  const errors = {};
+  if (!/^[a-z0-9._-]{3,30}$/.test(username)) errors.username = 'Use 3 to 30 letters, numbers, dots, dashes or underscores.';
+  // bcrypt ignores everything after 72 bytes, so longer passwords are refused
+  if (password.length < 8 || Buffer.byteLength(password) > 72) errors.password = 'Password must be 8 to 72 characters.';
+  if (!['student', 'staff'].includes(role)) errors.role = 'Choose student or staff.';
+
+  if (Object.keys(errors).length > 0) throw new HttpError(422, Object.values(errors)[0], errors);
+  return { username, password, role };
+}

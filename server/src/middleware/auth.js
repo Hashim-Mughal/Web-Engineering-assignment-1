@@ -22,10 +22,10 @@ export async function requireAuth(req, res, next) {
   next();
 }
 
-// Use after requireAuth: requireRole('staff')
-export function requireRole(role, message = 'You do not have permission to do that.') {
+// Use after requireAuth: requireRole('staff') or requireRole(['staff', 'admin'])
+export function requireRole(roles, message = 'You do not have permission to do that.') {
   return (req, res, next) => {
-    if (req.user.role !== role) throw new HttpError(403, message);
+    if (![].concat(roles).includes(req.user.role)) throw new HttpError(403, message);
     next();
   };
 }
