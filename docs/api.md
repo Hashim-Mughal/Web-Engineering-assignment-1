@@ -25,7 +25,7 @@ Base path: `/api`. Requests and responses are JSON.
 | PATCH | `/notifications/read-all` | student | Mark all as read | 204 | 401, 403 |
 | GET | `/audit` | staff | Latest 50 actions | 200 | 401, 403 |
 | GET | `/summary` | anyone | Counts by status and category | 200 | none |
-| GET | `/health` | anyone | Is the database connected? | 200 | 503 |
+| GET | `/health` | anyone | Is the database connected, and which commit is live? | 200 | 503 |
 
 ## Status codes
 

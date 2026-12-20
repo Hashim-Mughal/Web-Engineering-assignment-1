@@ -3,9 +3,12 @@
 **Course:** CS-344 Web Engineering · **Assignment 3:** Full-stack MERN application · **Project number:** 26
 **Author:** Muhammad Hashim Mughal
 **Tech:** React, Express, MongoDB (Mongoose), Node.js
+**Live demo:** https://campus-safety-reporter.onrender.com  
 **GitHub:** https://github.com/Hashim-Mughal/Web-Engineering-assignment-1 (branch `assign3`)
 
 > Independent student project for educational purposes. All reports, people and accounts are fictional.
+
+> **Free hosting note:** the live demo sleeps when nobody uses it, so the first load can take about a minute.
 
 A student reports a hazard and tracks it, staff triage reports, and the public sees totals only. Assignment 3 moves the Assignment 2 app to React, Express and MongoDB, and adds notifications.
 
@@ -123,7 +126,7 @@ Use two browser windows, one of them private, to be both people at once.
 - [REST API](docs/api.md): endpoints, status codes, examples
 - [PHP to MongoDB data mapping](docs/data-mapping.md)
 - [Design note](docs/design-note.md), with the [Assignment 2](docs/a2-design-note.md) and [Assignment 1](docs/a1-design-note.md) notes
-- [Tests](docs/tests.md): 42 automated tests for normal, invalid and unauthorized operations
+- [Tests](docs/tests.md): 43 automated tests for normal, invalid and unauthorized operations
 - [Web Development Life Cycle](docs/wdlc.md), [user flows](docs/userflow.md), [responsive design](docs/responsive-design.md)
 
 ## Tests

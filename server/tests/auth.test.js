@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { Client, loggedIn, startTestServer, stopTestServer } from './helpers.js';
+import { Client, config, loggedIn, startTestServer, stopTestServer } from './helpers.js';
 
 before(startTestServer);
 after(stopTestServer);
@@ -43,8 +43,23 @@ test('logout clears the cookie', async () => {
   assert.match(result.headers.get('set-cookie'), /csr_session=;/);
 });
 
-test('repeated failed logins are blocked with 429', async () => {
+test('on Render each visitor has their own failed login limit', async () => {
+  const tryLogin = (ip) => new Client().send('POST', '/auth/login', { username: 'ayesha', password: 'wrong' }, { headers: { 'CF-Connecting-IP': ip } });
+  config.clientIpHeader = 'cf-connecting-ip';
+  try {
+    let last;
+    for (let i = 0; i < 11; i++) last = await tryLogin('198.51.100.1');
+    assert.equal(last.status, 429);
+    assert.equal((await tryLogin('198.51.100.2')).status, 401);
+  } finally {
+    config.clientIpHeader = null;
+  }
+});
+
+test('repeated failed logins are blocked with 429, even with a faked address header', async () => {
   let last;
-  for (let i = 0; i < 11; i++) last = await new Client().login('ayesha', 'wrong');
+  for (let i = 0; i < 11; i++) {
+    last = await new Client().send('POST', '/auth/login', { username: 'ayesha', password: 'wrong' }, { headers: { 'CF-Connecting-IP': `198.51.100.${i}` } });
+  }
   assert.equal(last.status, 429);
 });

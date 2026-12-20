@@ -6,7 +6,7 @@ process.env.JWT_SECRET = 'only-for-automated-tests';
 process.env.NODE_ENV = 'test';
 
 const { createApp } = await import('../src/app.js');
-const { config } = await import('../src/config.js');
+export const { config } = await import('../src/config.js');
 const { connectDb, disconnectDb } = await import('../src/db.js');
 const { seedDatabase } = await import('../src/seedDatabase.js');
 

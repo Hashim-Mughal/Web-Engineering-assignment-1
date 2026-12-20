@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { rateLimit } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 import { config } from '../config.js';
 import { HttpError } from '../errors.js';
 import { COOKIE_NAME, requireAuth, requireCsrf } from '../middleware/auth.js';
@@ -20,6 +20,7 @@ export function authRoutes() {
     windowMs: 15 * 60 * 1000,
     limit: 10,
     skipSuccessfulRequests: true,
+    keyGenerator: (req) => ipKeyGenerator((config.clientIpHeader && req.get(config.clientIpHeader)) || req.ip),
     standardHeaders: true,
     legacyHeaders: false,
     message: { error: 'Too many failed logins. Try again in 15 minutes.' },

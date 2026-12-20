@@ -1,6 +1,6 @@
 # Tests
 
-42 automated tests send real HTTP requests to the API. They use a separate database, `campus_safety_test`, which is filled before each file and deleted afterwards. Demo data is not touched.
+43 automated tests send real HTTP requests to the API. They use a separate database, `campus_safety_test`, which is filled before each file and deleted afterwards. Demo data is not touched.
 
 ## How to run
 
@@ -55,7 +55,8 @@ npm test
 | Test | Expected |
 | --- | --- |
 | Wrong password and unknown user get the same answer | 401 |
-| 11th failed login in 15 minutes | 429 |
+| 11th failed login in 15 minutes, even with a faked address header | 429 |
+| One visitor's failed logins do not block another visitor | 401, not 429 |
 | Changed login cookie | 401 |
 | Reading or writing without login | 401 |
 | Student reads, edits or withdraws another student's report | 404 |

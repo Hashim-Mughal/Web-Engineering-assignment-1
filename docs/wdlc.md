@@ -6,6 +6,6 @@
 | Analysis | Report fields, categories, statuses, tracking IDs | Accounts, roles, ownership rules, status flow | Find what students were still missing: news about their reports |
 | Design | Three-viewport [wireframe](wireframe.svg) | ERD, status diagram, JSON API | [Data mapping](data-mapping.md), [REST API](api.md), React components |
 | Development | Semantic HTML, Grid/Flexbox, vanilla JavaScript | PHP endpoints, sessions, CSRF, Fetch | Express routes, Mongoose models, React pages, notifications |
-| Testing | Manual checks of validation and filters | 25 automated API tests | 42 automated API tests and browser checks ([tests](tests.md)) |
+| Testing | Manual checks of validation and filters | 25 automated API tests | 43 automated API tests and browser checks ([tests](tests.md)) |
 | Deployment | Static files | Docker on Render | One Docker image with the API and the built React app, plus a MongoDB database |
 | Maintenance | n/a | Re-run `database/seed.php` | `npm run seed` resets the demo data. `/api/health` reports the database state |

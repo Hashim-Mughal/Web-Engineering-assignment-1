@@ -17,5 +17,9 @@ export const config = {
   mongoUri: required('MONGODB_URI'),
   jwtSecret: required('JWT_SECRET'),
   isProduction: process.env.NODE_ENV === 'production',
+  // On Render every request arrives through Cloudflare, which puts the visitor's address in this header.
+  // Anywhere else the header could be faked, so it is ignored.
+  clientIpHeader: process.env.RENDER ? 'cf-connecting-ip' : null,
+  version: process.env.RENDER_GIT_COMMIT?.slice(0, 7),   // which commit is live
   clientDist: path.join(here, '..', '..', 'client', 'dist'),
 };
