@@ -1,23 +1,24 @@
 # User flows
 
-## Student (reporter)
+## Student
 
-1. Open `login.php`, log in as `ayesha`.
-2. Fill in the report form. A blank or invalid form shows field errors and moves focus to the first problem (`../screenshots/04-validation-error.png`).
-3. Submit. A confirmation shows the tracking ID and the new card appears in **My reports** without a reload (`../screenshots/05-report-created.png`).
-4. Click **Edit** to correct a New report (`../screenshots/07-edit-mode.png`), or **Withdraw** to remove it.
-5. Enter a tracking ID to check status. Another student's ID is "not found" (`../screenshots/06-tracking-not-yours.png`).
+1. Log in as `ayesha`. Wrong details show an error ([screenshot](../screenshots/01-login-error.png)).
+2. Fill in the report form. A blank or invalid form shows an error next to each field and moves focus to the first one ([screenshot](../screenshots/03-validation.png)).
+3. Submit. A message shows the tracking ID and the report appears under **My reports** ([screenshot](../screenshots/04-report-created.png)).
+4. Use **Edit** to correct a New report ([screenshot](../screenshots/05-edit-mode.png)) or **Withdraw** to remove it.
+5. Check a tracking ID. Another student's ID is "not found" ([screenshot](../screenshots/06-not-your-report.png)).
+6. When staff change the status, an unread count appears next to **Notifications** ([screenshot](../screenshots/12-notifications.png)).
 
 ## Staff
 
-1. Log in as `staff`. The triage dashboard loads reports highest severity first (`../screenshots/12-staff-dashboard.png`).
-2. Search or filter. No match shows an empty state (`../screenshots/13-staff-empty.png`).
-3. Change a status (only allowed moves are offered) and add a note. The card and audit trail refresh (`../screenshots/14-staff-triage.png`).
+1. Log in as `staff`. All reports load with the highest severity first ([screenshot](../screenshots/10-staff-dashboard.png)).
+2. Search or filter. No match shows an empty state ([screenshot](../screenshots/11-staff-empty.png)).
+3. Change a status (only allowed moves are offered) or add a note. The card and the audit trail update, and the student is notified.
 
 ## Public
 
-Open `public.php` without logging in to see counts only (`../screenshots/15-public-summary.png`).
+Open **Public summary** without logging in to see counts only ([screenshot](../screenshots/13-public-summary.png)).
 
 ## If something fails
 
-If the server cannot be reached the page shows an error message instead of a blank list (`../screenshots/11-error-state.png`). An expired session sends the user back to the login page.
+If the server cannot be reached, the page shows an error with a **Try again** button ([screenshot](../screenshots/09-error-state.png)). When a login expires, the app goes back to the login page.

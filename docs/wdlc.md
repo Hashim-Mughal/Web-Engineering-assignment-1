@@ -1,11 +1,11 @@
-# Web Development Life Cycle (Assignment 2)
+# Web Development Life Cycle
 
-| Stage | Assignment 1 | Assignment 2 additions |
-| --- | --- | --- |
-| Planning | Define reporter, staff and public workflows for a class demo | Decide the server stack (PHP 8.5, PDO, SQLite) and that Assignment 1 records, look and workflow must carry over |
-| Analysis | Report fields, categories, statuses, tracking IDs | Real accounts and roles, ownership rules, status flow, what each role may see ([design-note.md](design-note.md)) |
-| Design | Three-viewport wireframe ([wireframe.svg](wireframe.svg)) | ERD, status diagram, JSON API contract with status codes, login page and header with account links |
-| Development | Semantic HTML, Grid/Flexbox, vanilla JS events | PHP endpoints with PDO, sessions, CSRF, Fetch with async/await and four UI states, schema and seed script |
-| Testing | Manual checks of validation and filters | 25 automated API tests plus browser checks ([../TESTS.md](../TESTS.md)) |
-| Deployment | Static files | PHP needs a server: run locally with `php -S`, or deploy with the included Dockerfile (database rebuilt on each start) |
-| Maintenance | n/a | Re-run `database/seed.php` to reset demo data. `api/health.php` reports whether PHP and the database are up |
+| Stage | Assignment 1 | Assignment 2 | Assignment 3 |
+| --- | --- | --- | --- |
+| Planning | Define reporter, staff and public workflows for a class demo | Choose PHP 8.5, PDO and SQLite. Records, look and workflow carry over | Move the same workflow to React, Express and MongoDB, and pick one new feature |
+| Analysis | Report fields, categories, statuses, tracking IDs | Accounts, roles, ownership rules, status flow | Find what students were still missing: news about their reports |
+| Design | Three-viewport [wireframe](wireframe.svg) | ERD, status diagram, JSON API | [Data mapping](data-mapping.md), [REST API](api.md), React components |
+| Development | Semantic HTML, Grid/Flexbox, vanilla JavaScript | PHP endpoints, sessions, CSRF, Fetch | Express routes, Mongoose models, React pages, notifications |
+| Testing | Manual checks of validation and filters | 25 automated API tests | 42 automated API tests and browser checks ([tests](tests.md)) |
+| Deployment | Static files | Docker on Render | One Docker image with the API and the built React app, plus a MongoDB database |
+| Maintenance | n/a | Re-run `database/seed.php` | `npm run seed` resets the demo data. `/api/health` reports the database state |

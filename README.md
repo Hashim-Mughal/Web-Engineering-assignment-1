@@ -1,83 +1,103 @@
 # Campus Safety Issue Reporter (26)
 
-**Course:** CS-344 Web Engineering · **Assignment 2:** PHP and Fetch application · **Project number:** 26
+**Course:** CS-344 Web Engineering · **Assignment 3:** Full-stack MERN application · **Project number:** 26
 **Author:** Muhammad Hashim Mughal
-**Tech:** PHP 8.5 (PDO), SQLite, HTML5, CSS3, vanilla JavaScript (Fetch, async/await)
-**Live demo:** https://web-engineering-assignment-2.onrender.com/  
-**GitHub:** https://github.com/Hashim-Mughal/Web-Engineering-assignment-1 (branch `assign2`)
+**Tech:** React, Express, MongoDB (Mongoose), Node.js
+**GitHub:** https://github.com/Hashim-Mughal/Web-Engineering-assignment-1 (branch `assign3`)
 
 > Independent student project for educational purposes. All reports, people and accounts are fictional.
 
-[![PHP](https://img.shields.io/badge/PHP-%23777BB4.svg?logo=php&logoColor=white)](#) [![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)](#) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000)](#) [![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=white)](#) [![CSS](https://img.shields.io/badge/CSS-639?logo=css&logoColor=fff)](#)
+A student reports a hazard and tracks it, staff triage reports, and the public sees totals only. Assignment 3 moves the Assignment 2 app to React, Express and MongoDB, and adds notifications.
 
-*Assignment 1 (client-side version) is kept in the `assign1` branch of this repository. This branch, `assign2`, is the PHP and Fetch version.*
+## The three stages
 
-> **Free hosting note:** the live demo runs on Render's free plan. It sleeps after about 15 minutes without traffic, so the first load can take up to a minute. The demo database is rebuilt from the seed script on every restart, so reports added on the live site are not kept.
-
-Assignment 2 extends the Assignment 1 app with a PHP back end, a SQLite database, JSON endpoints, sessions and CSRF protection. A student reports a hazard and tracks it, staff triage reports, and the public sees totals only.
+| Stage | Branch | Tech |
+| :--- | :--- | :--- |
+| Assignment 1 | [`assign1`](https://github.com/Hashim-Mughal/Web-Engineering-assignment-1/tree/assign1) | HTML, CSS, JavaScript |
+| Assignment 2 | [`assign2`](https://github.com/Hashim-Mughal/Web-Engineering-assignment-1/tree/assign2) | PHP, PDO, SQLite, Fetch |
+| Assignment 3 | [`assign3`](https://github.com/Hashim-Mughal/Web-Engineering-assignment-1/tree/assign3) (this one) | React, Express, MongoDB |
 
 ## Assigned idea and rule
 
 **Idea:** Campus Safety Issue Reporter (project 26).
 **Rule:** No additional rule or data variant was communicated to me. The rules below are the ones I implemented.
 
-Rules the app enforces:
 - Reporters see only the status of their own reports, never staff notes.
 - The public page shows counts only: no descriptions, locations or notes.
 - A report can be edited or withdrawn by its owner only while its status is **New**.
 - Status follows a fixed flow, and a report must be reviewed before it can be resolved.
 
-## Documentation
+## Features
 
-- [Design note and business rules](docs/design-note.md): scenario, use cases, requirements, rules
-- [ERD](docs/img/erd.png) and [status flow](docs/img/status-flow.png)
-- [Wireframe](docs/wireframe.svg) and [Assignment 1 design note](docs/a1-design-note.md)
-- [Web Development Life Cycle](docs/wdlc.md)
-- [User flows](docs/userflow.md) and [responsive design](docs/responsive-design.md)
-- [Tests](TESTS.md)
+- **Students** create, edit, withdraw and track their own reports.
+- **Staff** search, filter and sort all reports, change status, add private notes and see the audit trail.
+- **Public summary** with counts by status and category, no login needed.
+- **New in Assignment 3: notifications.** When staff change a report's status, its owner gets a message and an unread count in the header, without refreshing the page.
+- Loading, empty, success and error states on every page, and the same responsive design as before (breakpoints at 600px and 960px).
 
 ## Screenshots
 
-| Login | Student dashboard (desktop) |
+| Student dashboard | Staff dashboard |
 | :---: | :---: |
-| ![Login](screenshots/01-login.png) | ![Student desktop](screenshots/03-student-desktop.png) |
+| ![Student](screenshots/02-student-desktop.png) | ![Staff](screenshots/10-staff-dashboard.png) |
+
+| Notifications (new) | Public summary |
+| :---: | :---: |
+| ![Notifications](screenshots/12-notifications.png) | ![Public](screenshots/13-public-summary.png) |
 
 | Validation errors | Report created |
 | :---: | :---: |
-| ![Validation](screenshots/04-validation-error.png) | ![Created](screenshots/05-report-created.png) |
+| ![Validation](screenshots/03-validation.png) | ![Created](screenshots/04-report-created.png) |
 
-| Edit mode | Not your report (404 handled) |
+| Edit mode | Another student's report |
 | :---: | :---: |
-| ![Edit](screenshots/07-edit-mode.png) | ![Tracking](screenshots/06-tracking-not-yours.png) |
+| ![Edit](screenshots/05-edit-mode.png) | ![Not found](screenshots/06-not-your-report.png) |
 
-| Staff triage | Staff empty state |
+| Error state | Empty state |
 | :---: | :---: |
-| ![Staff](screenshots/14-staff-triage.png) | ![Empty](screenshots/13-staff-empty.png) |
+| ![Error](screenshots/09-error-state.png) | ![Empty](screenshots/11-staff-empty.png) |
 
-| Error state | Public summary |
-| :---: | :---: |
-| ![Error](screenshots/11-error-state.png) | ![Public](screenshots/15-public-summary.png) |
-
-| Mobile | Tablet |
-| :---: | :---: |
-| ![Mobile](screenshots/09-student-mobile.png) | ![Tablet](screenshots/10-student-tablet.png) |
+| Login error | Tablet | Mobile |
+| :---: | :---: | :---: |
+| ![Login](screenshots/01-login-error.png) | ![Tablet](screenshots/07-student-tablet.png) | ![Mobile](screenshots/08-student-mobile.png) |
 
 ## Setup and run
 
-**Requirements:** PHP 8.5 with `pdo_sqlite`, `sqlite3` and `mbstring` enabled. No MySQL, Node or Composer. (The code also runs on PHP 8.3+.) Check with `php -v` and `php -m`.
+**You need:** [Node.js](https://nodejs.org) 22 or newer and [Docker Desktop](https://www.docker.com/products/docker-desktop/) (for MongoDB).
 
-If an extension is missing on Windows, run `php --ini`; copy `php.ini-development` to `php.ini` next to `php.exe` if none is loaded, then remove the `;` before `extension=pdo_sqlite`, `extension=sqlite3`, `extension=mbstring` (and `extension=curl` only to run the tests).
-
-From the project root:
+**1. Start MongoDB** from the project folder:
 
 ```
-php database/seed.php
-php -S localhost:8000 -t public
+docker compose up -d --wait
 ```
 
-1. `seed.php` creates `database/app.db`, builds the tables and inserts 4 users, 8 reports and 4 notes (the Assignment 1 records). Run it again at any time to reset.
-2. The second command serves `public/` as the web root. Keep it running.
-3. Open `http://localhost:8000/login.php`.
+**2. Set up and start the API** (first terminal):
+
+```
+cd server
+npm install
+copy .env.example .env
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+On macOS or Linux use `cp` instead of `copy`. Paste the printed text after `JWT_SECRET=` in `server/.env`, then:
+
+```
+npm run seed
+npm run dev
+```
+
+**3. Start the React app** (second terminal):
+
+```
+cd client
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Run `npm run seed` again at any time to reset the demo data.
+
+No Docker? Put the address of any MongoDB 7 or newer database in `MONGODB_URI`.
 
 ### Demo accounts (fictional, created only by the seed script)
 
@@ -88,94 +108,87 @@ php -S localhost:8000 -t public
 | sara | sara123 | student |
 | staff | staff123 | staff |
 
-Only `password_hash()` hashes are stored.
-
 ### Demo walkthrough
 
-1. Log in as `ayesha`. Submit a report and note the tracking ID. Try a blank form to see validation.
-2. Click **Edit** on the new report, change it, save. Look up `CSR-1002` (Bilal's): it is not found.
-3. Log out, log in as `staff`. Search the ID, set it to **In review**, add a note, check the audit trail.
-4. Log in as `ayesha` again: the status shows In review and the report is locked. No staff note is visible.
-5. Open **Public summary** (works without login): the counts changed.
+Use two browser windows, one of them private, to be both people at once.
 
-## Features
+1. Log in as `ayesha`. Submit a report and note the tracking ID. Try a blank form to see the errors.
+2. Click **Edit**, change something and save. Look up `CSR-1002` (Bilal's report): it is not found.
+3. In the other window log in as `staff`. Find the report, set it to **In review** and add a note.
+4. Back as `ayesha`, wait up to 30 seconds: the unread count appears. The report is now locked and no staff note is visible.
+5. Open **Public summary**: the counts changed.
 
-- **Roles:** students create, read, update and withdraw their own reports. Staff read all reports, filter and search, change status, add notes and see the audit trail.
-- **Fetch UI:** every list and form uses Fetch with `async/await` and shows **loading, success, empty and error** states with no page reloads.
-- **Staff filters:** search by ID, location or text; filter by category, status and severity; sort by severity or newest. The sort choice is remembered in `localStorage` (the only browser storage, and it is not sensitive).
-- **Accessibility and layout:** same responsive layout and visual identity as Assignment 1 (breakpoints at 600px and 960px).
+## Documentation
 
-## JSON API
+- [REST API](docs/api.md): endpoints, status codes, examples
+- [PHP to MongoDB data mapping](docs/data-mapping.md)
+- [Design note](docs/design-note.md), with the [Assignment 2](docs/a2-design-note.md) and [Assignment 1](docs/a1-design-note.md) notes
+- [Tests](docs/tests.md): 42 automated tests for normal, invalid and unauthorized operations
+- [Web Development Life Cycle](docs/wdlc.md), [user flows](docs/userflow.md), [responsive design](docs/responsive-design.md)
 
-All endpoints return JSON. Write requests need the header `X-CSRF-Token`.
+## Tests
 
-| Method | Endpoint | Who | Purpose | Errors |
-| :--- | :--- | :--- | :--- | :--- |
-| GET | `/api/reports.php` | student (own) / staff (all, filters `q`, `category`, `status`, `severity`, `sort`) | List reports | 401, 422 |
-| GET | `/api/reports.php?id=CSR-1001` | owner / staff | Tracking lookup | 401, 404, 422 |
-| POST | `/api/reports.php` | student | Create a report | 401, 403, 422 |
-| PUT | `/api/reports.php` | student (owner) | Update a New report | 401, 403, 404, 409, 422 |
-| DELETE | `/api/reports.php?id=N` | student (owner) | Withdraw a New report | 401, 403, 404, 409 |
-| PUT | `/api/triage.php` | staff | Change status (allowed moves only) | 401, 403, 404, 409, 422 |
-| POST | `/api/triage.php` | staff | Add a note | 401, 403, 404, 422 |
-| GET | `/api/audit.php` | staff | Latest 50 audit entries | 401, 403 |
-| GET | `/api/summary.php` | public | Counts by status and category | none |
-| GET | `/api/health.php` | public | PHP and database health check | 503 |
+```
+cd server
+npm test
+```
 
-## Security measures
+MongoDB must be running. The tests use their own database, so the demo data is safe.
 
-- **Prepared statements** for every query containing user input. The only dynamic SQL is `ORDER BY` and filter column names, chosen from fixed whitelists.
-- **Server-side validation** of category, location, date (real, not future), severity, description length, status, note length and IDs. Browser validation is only a convenience.
-- **Output encoding:** `e()` (`htmlspecialchars`) in PHP and `textContent` in JavaScript. Raw values are never put into `innerHTML`.
-- **Session ownership and roles:** report queries include `user_id` for students, and other users' reports return `404`. Staff-only endpoints return `403` to students.
-- **CSRF:** a per-session token checked with `hash_equals()` on login, logout and every write request.
-- **Sessions:** `HttpOnly`, `SameSite=Lax`, `Secure` over HTTPS, and the session ID is regenerated on login.
-- **Private data:** staff notes are never sent to students. Only `public/` is web-accessible; the database, config and bootstrap code sit outside it.
-- **Errors:** database errors are logged, not shown to users.
+## Security
+
+- **Passwords** are stored only as bcrypt hashes. Failed logins are limited to 10 every 15 minutes.
+- **Login** is a signed token in an `HttpOnly`, `SameSite=Strict` cookie, so page scripts cannot read it. It is `Secure` in production.
+- **Roles and ownership** are checked on the server for every request. Another student's report answers 404.
+- **CSRF:** every write needs a token in a header.
+- **Validation** runs on the server for every field, and again in the Mongoose schemas. Only text or values from a fixed list reach a query, which blocks NoSQL injection.
+- **Output:** React shows user text as text, never as HTML. Helmet adds security headers.
+- **Secrets** are in `server/.env`, which is in `.gitignore`. Only `.env.example` without a secret is on GitHub.
 
 ## Project structure
 
 ```
-├── README.md  TESTS.md  Dockerfile  .gitignore
-├── docs/                    design note, WDLC, user flow, responsive notes, ERD, status flow, wireframe
-├── config/db.php            PDO connection
-├── database/schema.sql      users, reports, notes, audit_log
-├── database/seed.php        creates tables and sample data
-├── src/bootstrap.php        session, CSRF, JSON, auth helpers
-├── src/layout.php           shared header and footer
-├── tests/run_tests.php      25 automated API tests (+ results.txt)
-├── screenshots/
-└── public/                  web root
-    ├── index.php  login.php  logout.php  public.php
-    ├── app.js  style.css
-    └── api/  reports.php  triage.php  audit.php  summary.php  health.php
+├── docker-compose.yml       local MongoDB
+├── Dockerfile               one image: API + built React app
+├── docs/  screenshots/
+├── server/
+│   ├── .env.example
+│   ├── src/
+│   │   ├── index.js         connects to MongoDB and starts the server
+│   │   ├── app.js           Express app, route list, error handler
+│   │   ├── config.js        environment variables
+│   │   ├── constants.js     categories, statuses, allowed status moves
+│   │   ├── validation.js    report rules
+│   │   ├── middleware/auth.js   login, role and CSRF checks
+│   │   ├── models/          User, Report, Notification, AuditLog, Counter
+│   │   ├── routes/          auth, reports, notifications, audit, summary
+│   │   └── seed.js  seedDatabase.js  seedData.js
+│   └── tests/
+└── client/src/
+    ├── main.jsx  App.jsx    start, page list
+    ├── api.js               every Fetch call goes through here
+    ├── context/             logged-in user, notifications
+    ├── hooks/useLoad.js     loading, error and data states
+    ├── pages/               Login, Student, Staff, Notifications, Public
+    └── components/          form, cards, filters, messages, header
 ```
 
 ## Where to find things (for a live change)
 
 | To change... | Look in |
 | :--- | :--- |
-| Sample reports and accounts | `database/seed.php`, then re-run it |
-| Categories, statuses, severities | `src/bootstrap.php` and the constants at the top of `public/app.js` |
-| Description or location length rule | `validated_report()` in `public/api/reports.php` and `validateReport()` in `app.js` |
-| When a student may edit or withdraw | the `status !== 'New'` checks in `public/api/reports.php` |
-| Allowed status moves | `TRANSITIONS` in `public/api/triage.php` and `public/app.js` |
-| Status messages shown to reporters | `PUBLIC_MESSAGES` in `app.js` |
-| Look and feel | `public/style.css` |
-
-## Testing
-
-25 test cases (invalid input, successful update, unauthorized access, ownership, CSRF, roles, SQL injection attempt) with expected and actual results are in [TESTS.md](TESTS.md). Run them with `php tests/run_tests.php http://localhost:8000`.
-
-
-- Fonts: system fonts only. No third-party libraries or frameworks.
-- Assignment 1 code and design are reused as the base for the front end.
-
+| Sample reports and accounts | `server/src/seedData.js`, then `npm run seed` |
+| Categories, severities, status moves | `server/src/constants.js` and `client/src/constants.js` |
+| Description or location length | `server/src/validation.js`, `server/src/models/Report.js`, `client/src/validateReport.js` and `ReportForm.jsx` |
+| When a student may edit or withdraw | `status: 'New'` in `server/src/routes/reports.js` |
+| Notification text | `Notification.create` in `server/src/routes/reports.js` |
+| How often notifications are checked | `CHECK_EVERY` in `client/src/context/NotificationsContext.jsx` |
+| Colours and layout | `client/src/styles.css` |
 
 ## Deployment
 
-The app is deployed on [Render](https://render.com) as a Docker web service (free plan) from the `assign2` branch, using the `Dockerfile` in this repository. On every start the container runs `php database/seed.php` to rebuild the demo database, then serves the `public/` folder with PHP's built-in server. If the live site is unavailable, run it locally with the steps in "Setup and run".
+The `Dockerfile` builds one image that serves the API and the React app together, so any host that runs Docker works, for example Render. The host needs two environment variables: `MONGODB_URI` (for example a MongoDB Atlas database) and `JWT_SECRET`. To fill a hosted database once, set its address as `MONGODB_URI` in `server/.env` and run `npm run seed`. This deletes whatever is already in that database.
 
-## Privacy
+## Libraries
 
-No credentials, API keys or private data are in this repository. The demo accounts are fake and exist only in the seed script. The generated database is excluded by `.gitignore`.
+[React](https://react.dev), [React Router](https://reactrouter.com), [Vite](https://vite.dev), [Express](https://expressjs.com), [Mongoose](https://mongoosejs.com), [bcryptjs](https://github.com/dcodeIO/bcrypt.js), [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken), [Helmet](https://helmetjs.github.io), [express-rate-limit](https://github.com/express-rate-limit/express-rate-limit), [cookie-parser](https://github.com/expressjs/cookie-parser), [dotenv](https://github.com/motdotla/dotenv). Fonts are system fonts. The design is reused from my Assignments 1 and 2.

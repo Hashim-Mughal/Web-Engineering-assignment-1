@@ -1,11 +1,11 @@
 # Responsive design
 
-Mobile-first CSS with two media-query breakpoints, unchanged from Assignment 1 and extended for the new account bar and My reports list.
+The CSS is mobile first with two breakpoints, carried over from Assignments 1 and 2.
 
-| Viewport | Layout | Screenshot |
+| Width | Layout | Screenshot |
 | --- | --- | --- |
-| Below 600px (phone) | Everything stacks in one column. Account links sit under the title. Filters are one column | [mobile](../screenshots/09-student-mobile.png) |
-| 600px to 959px (tablet) | Header becomes a row. Filters in two columns. Staff cards in two columns | [tablet](../screenshots/10-student-tablet.png) |
-| 960px and above (desktop) | Report form beside the tracking and My reports column. Staff filters in one row. Three card columns | [desktop](../screenshots/03-student-desktop.png), [staff](../screenshots/12-staff-dashboard.png) |
+| Below 600px (phone) | One column. Account links sit under the title | [mobile](../screenshots/08-student-mobile.png) |
+| 600px to 959px (tablet) | Header in one row. Filters and staff cards in two columns | [tablet](../screenshots/07-student-tablet.png) |
+| 960px and above (desktop) | Form beside tracking and My reports. Filters in one row, staff cards in three columns | [student](../screenshots/02-student-desktop.png), [staff](../screenshots/10-staff-dashboard.png) |
 
-Other choices: visible focus outlines, labels tied to every input, `aria-live` style status messages (`role="status"` and `role="alert"`), and animations switched off for users who prefer reduced motion.
+Also kept: visible focus outlines, a label on every input, errors linked to their input with `aria-describedby`, status messages that screen readers announce, a skip link, and no animation for people who prefer reduced motion.
