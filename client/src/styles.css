@@ -307,3 +307,8 @@ main:focus { outline: none; }
 .notifications li { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: center; padding: .75rem .85rem; border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: var(--radius); }
 .notifications li.unread { border-left-color: var(--sun); background: #fffaf0; font-weight: 600; }
 .notifications p { margin: 0; }
+
+@media (min-width: 600px) {
+  .account { flex: none; max-width: 60%; }
+  .account-links { justify-content: flex-end; gap: .5rem .9rem; }
+}
