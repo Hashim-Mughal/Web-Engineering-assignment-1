@@ -12,8 +12,14 @@
 ## Staff
 
 1. Log in as `staff`. All reports load with the highest severity first ([screenshot](../screenshots/10-staff-dashboard.png)).
-2. Search or filter. No match shows an empty state ([screenshot](../screenshots/11-staff-empty.png)).
+2. Search (locations are suggested while typing), filter, or tick **Only reports still New after 3 days**. No match shows an empty state ([screenshot](../screenshots/11-staff-empty.png)).
 3. Change a status (only allowed moves are offered) or add a note. The card and the audit trail update, and the student is notified.
+
+## Admin
+
+1. Log in as `admin`. The accounts and the audit trail load ([screenshot](../screenshots/14-admin-accounts.png)).
+2. Create a student or staff account. A taken username or short password shows an error next to the field.
+3. The new person can log in straight away.
 
 ## Public
 

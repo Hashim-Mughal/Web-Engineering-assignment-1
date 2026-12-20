@@ -13,7 +13,7 @@ Base path: `/api`. Requests and responses are JSON.
 | POST | `/auth/login` | anyone | Log in with `username`, `password` | 200 | 401, 422, 429 |
 | GET | `/auth/me` | logged in | Current user and CSRF token | 200 | 401 |
 | POST | `/auth/logout` | logged in | Clear the login cookie | 204 | 401, 403 |
-| GET | `/reports` | student (own), staff (all) | List reports. Staff filters: `q`, `category`, `status`, `severity`, `sort` | 200 | 401, 422 |
+| GET | `/reports` | student (own), staff (all) | List reports. Staff filters: `q`, `category`, `status`, `severity`, `waiting`, `sort` | 200 | 401, 422 |
 | GET | `/reports/:trackingId` | owner, staff | One report | 200 | 401, 404, 422 |
 | POST | `/reports` | student | Create a report | 201 | 401, 403, 422 |
 | PUT | `/reports/:trackingId` | owner | Edit a New report | 200 | 401, 403, 404, 409, 422 |
@@ -23,7 +23,9 @@ Base path: `/api`. Requests and responses are JSON.
 | GET | `/notifications` | student | Own notifications and unread count | 200 | 401, 403 |
 | PATCH | `/notifications/:id/read` | owner | Mark one as read | 204 | 401, 403, 404 |
 | PATCH | `/notifications/read-all` | student | Mark all as read | 204 | 401, 403 |
-| GET | `/audit` | staff | Latest 50 actions | 200 | 401, 403 |
+| GET | `/users` | admin | List accounts (username and role only) | 200 | 401, 403 |
+| POST | `/users` | admin | Create a student or staff account with `username`, `password`, `role` | 201 | 401, 403, 409, 422 |
+| GET | `/audit` | staff, admin | Latest 50 actions | 200 | 401, 403 |
 | GET | `/summary` | anyone | Counts by status and category | 200 | none |
 | GET | `/health` | anyone | Is the database connected, and which commit is live? | 200 | 503 |
 
@@ -35,7 +37,7 @@ Base path: `/api`. Requests and responses are JSON.
 | 401 | Not logged in, or wrong login details |
 | 403 | Logged in but the role is not allowed, or the CSRF token is missing or wrong |
 | 404 | Not found. Another student's report gives the same answer, so its existence is not revealed |
-| 409 | The report is in the wrong state, for example editing one that staff have started on |
+| 409 | The report is in the wrong state, for example editing one that staff have started on, or the username is taken |
 | 422 | The values are not valid |
 | 429 | More than 10 failed logins in 15 minutes |
 
@@ -70,7 +72,9 @@ Location: /api/reports/CSR-1009
 }
 ```
 
-Staff also receive `reporter` and `notes` in each report. Students never do.
+Staff also receive `reporter`, `notes` and `waitingDays` in each report. Students never do. `waitingDays` is a number when the report is still New after 3 days, otherwise `null`. `GET /api/reports?waiting=1` lists only those reports.
+
+Admins get 403 from every `/reports` endpoint, because they manage accounts and not reports.
 
 Change a status:
 

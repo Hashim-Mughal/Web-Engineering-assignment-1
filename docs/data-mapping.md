@@ -6,7 +6,7 @@ Assignment 2 stored its data in four SQLite tables ([ERD](img/erd.png)). Assignm
 
 | SQLite table (Assignment 2) | MongoDB (Assignment 3) | What changed |
 | :--- | :--- | :--- |
-| `users` | `users` collection | Same data. `password_hash` is now `passwordHash`, made with bcrypt |
+| `users` | `users` collection | Same data, plus the new role `admin`. `password_hash` is now `passwordHash`, made with bcrypt |
 | `reports` | `reports` collection | `user_id` is now `owner`, a reference to a user |
 | `notes` | `notes` array inside each report | Embedded, no longer a separate table |
 | `audit_log` | `auditlogs` collection | `user_id` is now `user`, a reference to a user |
