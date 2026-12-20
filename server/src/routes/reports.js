@@ -4,6 +4,7 @@ import { HttpError } from '../errors.js';
 import { requireAuth, requireCsrf, requireRole } from '../middleware/auth.js';
 import { writeAudit } from '../models/AuditLog.js';
 import { nextTrackingId } from '../models/Counter.js';
+import { Notification } from '../models/Notification.js';
 import { Report } from '../models/Report.js';
 import { text, validateReport, validateTrackingId } from '../validation.js';
 
@@ -111,6 +112,7 @@ reportRoutes.delete('/:trackingId', requireCsrf, studentOnly, async (req, res) =
   const existing = await findReport(req);
   const deleted = await Report.findOneAndDelete({ _id: existing._id, owner: req.user.id, status: 'New' });
   if (!deleted) throw new HttpError(409, 'Staff have already started reviewing this report, so it can no longer be withdrawn.');
+  await Notification.deleteMany({ report: deleted._id });
   await writeAudit(req.user, `Report ${deleted.trackingId} withdrawn by reporter`);
   res.status(204).end();
 });
@@ -128,6 +130,11 @@ reportRoutes.patch('/:trackingId/status', requireCsrf, staffOnly, async (req, re
     const result = await Report.updateOne({ _id: report._id, status: from }, { $set: { status } });
     if (result.matchedCount === 0) throw new HttpError(409, 'This report was just changed by someone else. Check it and try again.');
     await writeAudit(req.user, `${report.trackingId} status changed from ${from} to ${status}`);
+    await Notification.create({
+      user: report.owner,
+      report: report._id,
+      message: `Your report ${report.trackingId} (${report.category}) moved from ${from} to ${status}.`,
+    });
   }
   res.json({ trackingId: report.trackingId, status });
 });

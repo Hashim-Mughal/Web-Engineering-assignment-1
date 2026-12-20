@@ -300,3 +300,10 @@ main:focus { outline: none; }
 .note-form .field { margin-bottom: 0; }
 .card h4 { margin: .75rem 0 .25rem; }
 .card p, .card li { overflow-wrap: anywhere; }   /* long words never push a card off a phone screen */
+
+/* Notifications */
+.bubble { display: inline-block; min-width: 1.4rem; margin-left: .35rem; padding: 0 .4rem; border-radius: 999px; background: var(--sun); color: var(--ink); font-size: .8rem; text-align: center; }
+.notifications { list-style: none; padding: 0; margin: var(--gap) 0 0; display: grid; gap: .6rem; }
+.notifications li { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: center; padding: .75rem .85rem; border: 1px solid var(--line); border-left: 6px solid var(--line); border-radius: var(--radius); }
+.notifications li.unread { border-left-color: var(--sun); background: #fffaf0; font-weight: 600; }
+.notifications p { margin: 0; }

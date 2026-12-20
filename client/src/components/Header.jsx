@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useNotifications } from '../context/NotificationsContext.jsx';
 
 export default function Header() {
   const { user, logout } = useAuth();
+  const unread = useNotifications().data?.unread ?? 0;
   const [error, setError] = useState('');
 
   async function handleLogout() {
@@ -27,6 +29,11 @@ export default function Header() {
         {user && <p className="who">Signed in as <strong>{user.username}</strong> ({user.role})</p>}
         <div className="account-links">
           {user ? <NavLink to="/">Dashboard</NavLink> : <NavLink to="/login">Log in</NavLink>}
+          {user?.role === 'student' && (
+            <NavLink to="/notifications">
+              Notifications{unread > 0 && <span className="bubble">{unread}<span className="sr"> unread</span></span>}
+            </NavLink>
+          )}
           <NavLink to="/public">Public summary</NavLink>
           {user && <button type="button" className="btn secondary small" onClick={handleLogout}>Log out</button>}
         </div>

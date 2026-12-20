@@ -3,11 +3,12 @@ import { User } from './models/User.js';
 import { Report } from './models/Report.js';
 import { AuditLog } from './models/AuditLog.js';
 import { Counter } from './models/Counter.js';
+import { Notification } from './models/Notification.js';
 import { users, reports } from './seedData.js';
 
 // Clears the app's collections and puts the demo data back. Used by `npm run seed` and the tests.
 export async function seedDatabase() {
-  const models = [User, Report, AuditLog, Counter];
+  const models = [User, Report, AuditLog, Notification, Counter];
   await Promise.all(models.map((model) => model.deleteMany({})));
   await Promise.all(models.map((model) => model.init()));   // make sure unique indexes exist
 

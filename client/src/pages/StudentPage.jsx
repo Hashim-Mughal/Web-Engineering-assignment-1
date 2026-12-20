@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import ReportCard from '../components/ReportCard.jsx';
 import ReportForm from '../components/ReportForm.jsx';
 import StatusMessage from '../components/StatusMessage.jsx';
 import TrackForm from '../components/TrackForm.jsx';
+import { useNotifications } from '../context/NotificationsContext.jsx';
 import { useLoad } from '../hooks/useLoad.js';
 
 export default function StudentPage() {
@@ -11,6 +12,10 @@ export default function StudentPage() {
   const [editing, setEditing] = useState(null);     // the report being edited, or null
   const [formKey, setFormKey] = useState(0);        // a new key gives React a fresh, empty form
   const [message, setMessage] = useState(null);     // { ok, text }
+
+  // A new notification means a status changed, so refresh the list as well
+  const newest = useNotifications().data?.notifications[0]?.id;
+  useEffect(() => { if (newest) reload(); }, [newest, reload]);
 
   function showForm(report) {
     setEditing(report);

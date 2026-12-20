@@ -6,6 +6,7 @@ import { config } from './config.js';
 import { HttpError } from './errors.js';
 import { auditRoutes } from './routes/audit.js';
 import { authRoutes } from './routes/auth.js';
+import { notificationRoutes } from './routes/notifications.js';
 import { reportRoutes } from './routes/reports.js';
 import { summaryRoutes } from './routes/summary.js';
 
@@ -26,6 +27,7 @@ export function createApp() {
   app.use('/api/reports', reportRoutes);
   app.use('/api/audit', auditRoutes);
   app.use('/api/summary', summaryRoutes);
+  app.use('/api/notifications', notificationRoutes);
   app.use('/api', () => { throw new HttpError(404, 'No such API endpoint.'); });
 
   // Every error ends here and leaves as JSON. Details of unexpected ones go to the log only.

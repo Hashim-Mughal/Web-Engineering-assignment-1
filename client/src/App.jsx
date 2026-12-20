@@ -3,6 +3,7 @@ import Header from './components/Header.jsx';
 import StatusMessage from './components/StatusMessage.jsx';
 import { useAuth } from './context/AuthContext.jsx';
 import LoginPage from './pages/LoginPage.jsx';
+import NotificationsPage from './pages/NotificationsPage.jsx';
 import PublicPage from './pages/PublicPage.jsx';
 import StaffPage from './pages/StaffPage.jsx';
 import StudentPage from './pages/StudentPage.jsx';
@@ -31,6 +32,7 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Private><Dashboard /></Private>} />
+          <Route path="/notifications" element={<Private><NotificationsPage /></Private>} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/public" element={<PublicPage />} />
           <Route path="*" element={<StatusMessage kind="empty">This page does not exist.</StatusMessage>} />
