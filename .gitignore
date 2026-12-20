@@ -1,5 +1,5 @@
-database/*.db
-database/*.sqlite
+node_modules/
+dist/
 .env
 *.log
 .vscode/

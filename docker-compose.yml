@@ -1,0 +1,18 @@
+# Local MongoDB for development and tests.
+# Start: docker compose up -d     Stop: docker compose down
+name: campus-safety
+services:
+  mongo:
+    image: mongo:7
+    container_name: campus-safety-mongo
+    ports:
+      - "127.0.0.1:27017:27017"   # reachable from this computer only
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  mongo-data:
